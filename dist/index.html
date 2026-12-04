@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find Solana ticker collisions and see how symbol-only data joins can mix different token mints.">
+  <title>Solana Ticker Audit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="audit.js" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="wrap">
+      <span class="source-label">CoinGecko registry · Solana</span>
+      <h1>Solana Ticker Audit</h1>
+      <p>Find symbols shared by distinct mints and check how many unrelated records a symbol-only join can pair.</p>
+      <p id="observed" class="observed" role="status">Loading the registry snapshot</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="metrics" aria-label="Registry summary">
+      <div><strong id="symbol-count">–</strong><span>Symbols in the snapshot</span></div>
+      <div><strong id="collision-count">–</strong><span>Symbols with multiple mints</span></div>
+      <div><strong id="cross-pairs">–</strong><span>Cross-mint pairs in a symbol-only join</span></div>
+    </section>
+    <noscript>This report needs JavaScript to display the snapshot and search results.</noscript>
+    <div class="explorer" id="explorer" hidden>
+      <section class="panel filters" aria-labelledby="symbols-title">
+        <h2 id="symbols-title">Shared symbols</h2>
+        <label for="symbol-query">Search by symbol or exact mint address</label>
+        <input id="symbol-query" type="search" placeholder="Try PEPE" autocomplete="off" spellcheck="false">
+        <p id="match-count" class="quiet" aria-live="polite"></p>
+        <ul id="symbol-list" aria-label="Matching symbols"></ul>
+      </section>
+      <section class="panel details" aria-labelledby="selected-title">
+        <h2 id="selected-title">Mint addresses</h2>
+        <p id="selected-summary"></p>
+        <div class="comparison">
+          <div>
+            <b id="exact-pairs">–</b>
+            <span>Exact mint matches</span>
+          </div>
+          <div>
+            <b id="wrong-pairs">–</b>
+            <span>Cross-mint pairs from symbol alone</span>
+          </div>
+        </div>
+        <div id="mint-list"></div>
+      </section>
+    </div>
+    <p id="load-error" role="alert" hidden>The registry snapshot could not be loaded. Check that snapshot.json is served with this page.</p>
+    <details class="methods">
+      <summary>Method and source</summary>
+      <p>Each row comes from an active CoinGecko listing with a Solana mint. The audit groups listings by trimmed, case-folded symbol and deduplicates exact, case-sensitive mint addresses within each group. The snapshot covers the CoinGecko registry, with coverage limited to its listings.</p>
+      <p>For a symbol with <var>k</var> distinct mints, joining the deduplicated rows to the same rows on symbol produces <var>k × k</var> pairs. Matching on mint yields <var>k</var> exact pairs. The difference measures possible cross-mint matches under this self-join.</p>
+      <p id="verification-method" hidden></p>
+      <p id="source-digest" class="quiet"></p>
+      <a id="source-link" href="https://docs.coingecko.com/reference/coins-list">CoinGecko coin registry documentation</a>
+    </details>
+  </main>
+  <footer class="wrap"><a href="https://www.coingecko.com/en/api">Data provided by CoinGecko</a></footer>
+</body>
+</html>

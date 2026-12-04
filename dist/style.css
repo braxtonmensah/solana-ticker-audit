@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  font-family: Inter, sans-serif;
+  background: #f3f6f4;
+  color: #142b25;
+  --quiet: #49615a;
+  --line: #d8e4de;
+  --accent: #0d7057;
+  --mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.55; }
+button, input { font: inherit; }
+a { color: var(--accent); }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #268669;
+  outline-offset: 2px;
+}
+
+.wrap { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
+.banner {
+  padding: 3.75rem 0 4.5rem;
+  background: linear-gradient(108deg, #10261f 0%, #153e30 68%, #1b513e 100%);
+  color: #f0fff6;
+}
+.banner h1 {
+  margin: 0.65rem 0 0.55rem;
+  font: 700 clamp(2.4rem, 6vw, 4.05rem) / 1.02 "Bricolage Grotesque", Inter, sans-serif;
+  letter-spacing: -0.04em;
+}
+.banner p { margin-block: 0.7rem; max-width: 36rem; color: #dcf3e6; }
+.source-label, .observed { font: 500 0.875rem var(--mono); }
+.source-label { color: #a7e7c1; }
+.banner .observed { margin-top: 1.75rem; color: #b1d9c7; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: -1.4rem 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 0.65rem 1.25rem #192e2210;
+}
+.metrics > div { padding: 1.3rem 1.45rem; }
+.metrics > div + div { border-left: 1px solid var(--line); }
+.metrics strong { display: block; font: 700 2rem "Bricolage Grotesque", Inter, sans-serif; }
+.metrics span { color: var(--quiet); font-size: 0.91rem; }
+
+.explorer { display: grid; grid-template-columns: minmax(15rem, 0.8fr) 1.55fr; gap: 1.15rem; }
+[hidden] { display: none !important; }
+.panel, .methods {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 1.35rem;
+  border-radius: 0.85rem;
+}
+.panel { min-width: 0; }
+h2 { font: 700 1.55rem "Bricolage Grotesque", Inter, sans-serif; margin: 0 0 1rem; }
+label { display: block; font-size: 0.9rem; margin-bottom: 0.35rem; font-weight: 600; }
+input { width: 100%; padding: 0.62rem 0.72rem; border: 1px solid #aabdb1; border-radius: 0.42rem; }
+.quiet { color: var(--quiet); font-size: 0.88rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+#symbol-list { max-height: 23rem; overflow-y: auto; padding: 0.2rem 0.3rem; }
+#symbol-list li + li { margin-top: 0.3rem; }
+.symbol {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.52rem 0.67rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: #f1f6f3;
+  color: inherit;
+  cursor: pointer;
+}
+.symbol:hover, .symbol[aria-pressed="true"] { background: #dbf2e5; border-color: #69a888; }
+.symbol span:first-child { font: 500 0.92rem var(--mono); overflow-wrap: anywhere; }
+.symbol span:last-child { font-size: 0.875rem; white-space: nowrap; }
+
+.details p { color: var(--quiet); }
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-block: 1.2rem;
+}
+.comparison div { padding: 0.77rem 0.95rem; border-radius: 0.55rem; background: #e6f4ec; }
+.comparison div:last-child { background: #f4ece1; }
+.comparison b { display: block; font: 700 1.5rem "Bricolage Grotesque", Inter, sans-serif; }
+.comparison span { font-size: 0.88rem; }
+.mint { padding: 0.78rem 0; border-top: 1px solid var(--line); }
+.mint strong { display: block; overflow-wrap: anywhere; }
+.mint code { display: block; color: #304e43; font: 400 0.875rem var(--mono); overflow-wrap: anywhere; }
+.mint-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.mint a { font-size: 0.875rem; overflow-wrap: anywhere; }
+.methods { margin: 1.15rem 0; }
+.methods summary { font-weight: 700; cursor: pointer; }
+#source-digest { overflow-wrap: anywhere; }
+footer { padding-bottom: 1.5rem; color: var(--quiet); font-size: 0.875rem; }
+
+@media (max-width: 44rem) {
+  .wrap { width: min(100% - 1.25rem, 69rem); }
+  .banner { padding: 2.8rem 0 3.8rem; }
+  .metrics > div { padding: 0.7rem; }
+  .metrics strong { font-size: 1.32rem; }
+  .metrics span { font-size: 0.84rem; }
+  .explorer { grid-template-columns: 1fr; }
+  #symbol-list { max-height: 11rem; }
+}
