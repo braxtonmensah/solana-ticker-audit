@@ -2,6 +2,14 @@
 
 A read-only tool for finding where one symbol identifies several mint addresses. It shows which CoinGecko listings share a Solana symbol and how many cross-mint pairs a symbol-only join can produce.
 
+[Live demo](https://braxtonmensah.github.io/solana-ticker-audit/) · [26-second walkthrough](https://braxtonmensah.github.io/solana-ticker-audit/dist/demo.mp4)
+
+![Registry overview and the PEPE collision](screenshots/overview.jpg)
+
+![CAT collision with mint types verified on Solana](screenshots/cat.jpg)
+
+![Lookup by exact mint address](screenshots/mint.jpg)
+
 ## Run locally
 
 From this directory, run `python -m http.server 8129 --bind 127.0.0.1 --directory dist` and open [localhost:8129](http://127.0.0.1:8129). Search by symbol or paste an exact, case-sensitive mint address. The dated snapshot loads without calling CoinGecko or Solana from the browser.

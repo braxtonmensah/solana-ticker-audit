@@ -103,7 +103,14 @@ ul { list-style: none; padding: 0; margin: 0; }
 .methods { margin: 1.15rem 0; }
 .methods summary { font-weight: 700; cursor: pointer; }
 #source-digest { overflow-wrap: anywhere; }
-footer { padding-bottom: 1.5rem; color: var(--quiet); font-size: 0.875rem; }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  padding-bottom: 1.5rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
 
 @media (max-width: 44rem) {
   .wrap { width: min(100% - 1.25rem, 69rem); }
